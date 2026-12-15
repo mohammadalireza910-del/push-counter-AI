@@ -1,0 +1,171 @@
+def extract_features(result):
+
+    # بررسی اینکه MediaPipe بدن را تشخیص داده باشد
+    if not result.pose_world_landmarks:
+        return None
+
+    lm = result.pose_world_landmarks[0]
+
+    # گرفتن مختصات سه‌بعدی یک Landmark
+    def point(index):
+        p = lm[index]
+        return np.array([p.x, p.y, p.z], dtype=float)
+
+    # میانگین دو نقطه (مثلاً شانه چپ و راست)
+    def midpoint(a, b):
+        return (a + b) / 2
+
+    # محاسبه فاصله دو نقطه
+    def distance(a, b):
+        return np.linalg.norm(a - b)
+
+    # محاسبه زاویه سه‌بعدی بین سه نقطه
+    def angle(a, b, c):
+
+        ba = a - b
+        bc = c - b
+
+        denominator = np.linalg.norm(ba) * np.linalg.norm(bc)
+
+        if denominator < 1e-8:
+            return np.nan
+
+        cosine = np.dot(ba, bc) / denominator
+        cosine = np.clip(cosine, -1.0, 1.0)
+
+        return np.degrees(np.arccos(cosine))
+
+    # فاصله نقطه از خط سه‌بعدی
+    def point_line_distance(p, a, b):
+
+        ab = b - a
+
+        if np.dot(ab, ab) < 1e-8:
+            return np.nan
+
+        projection = a + (
+            np.dot(p - a, ab) / np.dot(ab, ab)
+        ) * ab
+
+        return distance(p, projection)
+
+    # -------------------------
+    # استخراج نقاط بدن
+    # -------------------------
+
+    ls = point(11)  # Left shoulder
+    rs = point(12)  # Right shoulder
+
+    le = point(13)  # Left elbow
+    re = point(14)  # Right elbow
+
+    lw = point(15)  # Left wrist
+    rw = point(16)  # Right wrist
+
+    lh = point(23)  # Left hip
+    rh = point(24)  # Right hip
+
+    lk = point(25)  # Left knee
+    rk = point(26)  # Right knee
+
+    la = point(27)  # Left ankle
+    ra = point(28)  # Right ankle
+
+    # نقاط مرکزی
+    shoulder = midpoint(ls, rs)
+    elbow = midpoint(le, re)
+    wrist = midpoint(lw, rw)
+    hip = midpoint(lh, rh)
+    knee = midpoint(lk, rk)
+    ankle = midpoint(la, ra)
+
+    # -------------------------
+    # مقیاس مرجع برای نرمال سازی
+    # -------------------------
+
+    torso_length = distance(shoulder, hip)
+
+    if torso_length < 1e-8:
+        return None
+
+    # -------------------------
+    # محاسبه زاویه ها
+    # -------------------------
+
+    angles = {
+        "left_elbow_angle": angle(ls, le, lw),
+        "right_elbow_angle": angle(rs, re, rw),
+
+        "left_shoulder_angle": angle(le, ls, lh),
+        "right_shoulder_angle": angle(re, rs, rh),
+
+        "hip_angle": angle(shoulder, hip, knee),
+        "body_angle": angle(shoulder, hip, ankle)
+    }
+
+    # -------------------------
+    # فاصله های نسبی
+    # -------------------------
+
+    distances = {
+        "shoulder_wrist_distance":
+            (distance(ls, lw) + distance(rs, rw)) / 2 / torso_length,
+
+        "hip_ankle_distance":
+            distance(hip, ankle) / torso_length,
+
+        "hip_line_deviation":
+            point_line_distance(hip, shoulder, ankle) / torso_length,
+
+        "shoulder_width":
+            distance(ls, rs) / torso_length
+    }
+
+    # -------------------------
+    # مختصات نسبی نقاط مهم
+    # -------------------------
+
+    coordinates = {}
+
+    for name, p in {
+        "shoulder": shoulder,
+        "elbow": elbow,
+        "wrist": wrist,
+        "hip": hip
+    }.items():
+
+        coordinates[f"{name}_x"] = p[0] / torso_length
+        coordinates[f"{name}_y"] = p[1] / torso_length
+
+    # -------------------------
+    # Visibility
+    # -------------------------
+
+    visibility = {}
+
+    for name, indices in {
+        "shoulder": [11, 12],
+        "elbow": [13, 14],
+        "wrist": [15, 16],
+        "hip": [23, 24]
+    }.items():
+
+        values = [
+            getattr(lm[i], "visibility", 0.0)
+            for i in indices
+        ]
+
+        visibility[f"{name}_visibility"] = np.mean(values)
+
+    # -------------------------
+    # خروجی نهایی
+    # -------------------------
+
+    features = {
+        **angles,
+        **distances,
+        **coordinates,
+        **visibility
+    }
+
+    return features

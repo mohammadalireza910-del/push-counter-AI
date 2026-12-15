@@ -1,0 +1,20 @@
+class PushupCounter:
+
+    def __init__(self):
+        self.count = 0
+        self.state = "waiting_down"
+
+    def update(self, pred):
+
+        UP = 0
+        MIDDLE = 1
+        DOWN = 2
+
+        if pred == DOWN:
+            self.state = "down"
+
+        elif pred == UP and self.state == "down":
+            self.count += 1
+            self.state = "waiting_down"
+
+        return self.count
