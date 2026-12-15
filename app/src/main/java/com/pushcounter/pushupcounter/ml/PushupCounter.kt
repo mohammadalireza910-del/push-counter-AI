@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter.ml
+package com.pushcounter.pushupcounter.ml
 
 /**
  * انتقال دقیق کلاس Python به نام `PushupCounter` (فایل push up counter.txt).

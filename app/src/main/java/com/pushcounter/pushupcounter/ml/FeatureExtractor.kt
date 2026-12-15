@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter.ml
+package com.pushcounter.pushupcounter.ml
 
 import kotlin.math.acos
 import kotlin.math.sqrt

@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.kilopush.pushupcounter"
+    namespace = "com.pushcounter.pushupcounter"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.kilopush.pushupcounter"
+        applicationId = "com.pushcounter.pushupcounter"
         minSdk = 28
         targetSdk = 37
         versionCode = 1

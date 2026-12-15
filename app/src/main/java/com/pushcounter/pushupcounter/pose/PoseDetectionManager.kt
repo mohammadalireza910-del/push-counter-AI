@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter.pose
+package com.pushcounter.pushupcounter.pose
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -10,7 +10,7 @@ import com.google.mediapipe.tasks.core.BaseOptions
 import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarker
 import com.google.mediapipe.tasks.vision.poselandmarker.PoseLandmarkerResult
-import com.kilopush.pushupcounter.ml.LandmarkPoint
+import com.pushcounter.pushupcounter.ml.LandmarkPoint
 import java.io.Closeable
 
 /**
@@ -123,7 +123,7 @@ class PoseDetectionManager private constructor(
 
     companion object {
         const val MODEL_ASSET = "pose_landmarker_full.task"
-        private const val TAG = "KiloPush-Pose"
+        private const val TAG = "PushCounter-Pose"
 
         fun create(context: Context): PoseDetectionManager {
             val baseOptions = BaseOptions.builder()

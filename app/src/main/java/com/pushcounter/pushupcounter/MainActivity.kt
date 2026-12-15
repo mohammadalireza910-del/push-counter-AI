@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter
+package com.pushcounter.pushupcounter
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,14 +11,14 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.kilopush.pushupcounter.ui.WorkoutScreen
+import com.pushcounter.pushupcounter.ui.WorkoutScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            KiloPushTheme {
+            PushCounterTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = Color(0xFF050A14)
@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun KiloPushTheme(content: @Composable () -> Unit) {
+private fun PushCounterTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = Color(0xFF00E5FF),

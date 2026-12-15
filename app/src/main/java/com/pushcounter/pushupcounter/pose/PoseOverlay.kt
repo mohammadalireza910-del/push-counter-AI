@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter.pose
+package com.pushcounter.pushupcounter.pose
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
@@ -7,7 +7,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import com.kilopush.pushupcounter.ml.LandmarkPoint
+import com.pushcounter.pushupcounter.ml.LandmarkPoint
 import kotlin.math.max
 
 /**

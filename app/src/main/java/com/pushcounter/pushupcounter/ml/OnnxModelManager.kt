@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter.ml
+package com.pushcounter.pushupcounter.ml
 
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
@@ -109,7 +109,7 @@ class OnnxModelManager private constructor(
     companion object {
         const val MODEL_ASSET = "random_forest.onnx"
         const val EXPECTED_INPUT_NAME = "float_input"
-        private const val TAG = "KiloPush-Onnx"
+        private const val TAG = "PushCounter-Onnx"
 
         fun create(context: Context): OnnxModelManager {
             val environment = OrtEnvironment.getEnvironment()

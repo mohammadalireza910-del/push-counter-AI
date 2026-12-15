@@ -25,5 +25,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "KiloPush"
+rootProject.name = "PushCounter"
 include(":app")

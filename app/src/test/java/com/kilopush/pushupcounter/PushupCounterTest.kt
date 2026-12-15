@@ -1,6 +1,6 @@
-package com.kilopush.pushupcounter
+package com.pushcounter.pushupcounter
 
-import com.kilopush.pushupcounter.ml.PushupCounter
+import com.pushcounter.pushupcounter.ml.PushupCounter
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

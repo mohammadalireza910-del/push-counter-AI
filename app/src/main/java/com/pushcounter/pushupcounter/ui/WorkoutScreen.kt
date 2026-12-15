@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter.ui
+package com.pushcounter.pushupcounter.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -51,17 +51,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
-import com.kilopush.pushupcounter.camera.CameraManager
-import com.kilopush.pushupcounter.ml.FeatureExtractor
-import com.kilopush.pushupcounter.ml.LandmarkPoint
-import com.kilopush.pushupcounter.ml.OnnxModelManager
-import com.kilopush.pushupcounter.ml.PushupClass
-import com.kilopush.pushupcounter.ml.PushupCounter
-import com.kilopush.pushupcounter.pose.PoseDetectionManager
-import com.kilopush.pushupcounter.pose.PoseOverlay
+import com.pushcounter.pushupcounter.camera.CameraManager
+import com.pushcounter.pushupcounter.ml.FeatureExtractor
+import com.pushcounter.pushupcounter.ml.LandmarkPoint
+import com.pushcounter.pushupcounter.ml.OnnxModelManager
+import com.pushcounter.pushupcounter.ml.PushupClass
+import com.pushcounter.pushupcounter.ml.PushupCounter
+import com.pushcounter.pushupcounter.pose.PoseDetectionManager
+import com.pushcounter.pushupcounter.pose.PoseOverlay
 import java.util.Locale
 
-private const val TAG = "KiloPush"
+private const val TAG = "PushCounter"
 
 /**
  * صفحه اصلی تمرین.
@@ -265,7 +265,7 @@ fun WorkoutScreen() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "KiloPush",
+                text = "PushCounter",
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -284,11 +284,11 @@ fun WorkoutScreen() {
         when {
             poseManager == null -> ErrorBanner(
                 Modifier.align(Alignment.TopCenter),
-                "مدل MediaPipe بارگذاری نشد. Logcat را با تگ KiloPush بررسی کنید."
+                "مدل MediaPipe بارگذاری نشد. Logcat را با تگ PushCounter بررسی کنید."
             )
             onnxManager == null -> ErrorBanner(
                 Modifier.align(Alignment.TopCenter),
-                "مدل ONNX بارگذاری نشد. Logcat را با تگ KiloPush بررسی کنید."
+                "مدل ONNX بارگذاری نشد. Logcat را با تگ PushCounter بررسی کنید."
             )
         }
 

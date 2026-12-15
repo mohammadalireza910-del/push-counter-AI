@@ -1,4 +1,4 @@
-package com.kilopush.pushupcounter.camera
+package com.pushcounter.pushupcounter.camera
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -290,6 +290,6 @@ class CameraManager(private val context: Context) {
     }
 
     companion object {
-        private const val TAG = "KiloPush-Camera"
+        private const val TAG = "PushCounter-Camera"
     }
 }

@@ -8,4 +8,4 @@ captures/
 .externalNativeBuild/
 .cxx/
 *.apk
-!KiloPush-debug.apk
+!PushCounter-debug.apk

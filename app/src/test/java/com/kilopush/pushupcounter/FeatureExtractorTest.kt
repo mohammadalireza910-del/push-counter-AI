@@ -1,7 +1,7 @@
-package com.kilopush.pushupcounter
+package com.pushcounter.pushupcounter
 
-import com.kilopush.pushupcounter.ml.FeatureExtractor
-import com.kilopush.pushupcounter.ml.LandmarkPoint
+import com.pushcounter.pushupcounter.ml.FeatureExtractor
+import com.pushcounter.pushupcounter.ml.LandmarkPoint
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
